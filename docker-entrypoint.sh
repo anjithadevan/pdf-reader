@@ -8,5 +8,9 @@ done
 
 echo "PostgreSQL is ready!"
 
-# Run any migrations or setup here if needed
+# Run database migrations
+echo "Running database migrations..."
+alembic upgrade head
+
+echo "Starting application..."
 exec "$@"
