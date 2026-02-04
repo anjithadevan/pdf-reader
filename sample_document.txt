@@ -1,0 +1,67 @@
+Sample Document for Testing
+============================
+
+Introduction
+------------
+This is a sample text document that can be used to test the Document Knowledge Service.
+The service will extract this text and split it into chunks for processing.
+
+Chapter 1: Overview
+-------------------
+Document ingestion systems are crucial for modern AI applications. They allow users to upload
+various types of documents and process them into searchable, analyzable chunks. This enables
+powerful features like semantic search, question answering, and document understanding.
+
+The key components of a document ingestion system include:
+1. File upload and validation
+2. Text extraction from various formats
+3. Intelligent text chunking
+4. Metadata storage and tracking
+5. Status monitoring and error handling
+
+Chapter 2: Processing Pipeline
+-------------------------------
+When a document is uploaded, it goes through several stages:
+
+First, the file is validated for type and size. Only supported file types (PDF and TXT in our case)
+are accepted, and files must be under the size limit to prevent abuse.
+
+Second, the file is stored securely on disk with a unique identifier. This prevents filename
+collisions and allows for easy retrieval later.
+
+Third, a background worker picks up the document for processing. This asynchronous approach
+ensures that the API remains responsive even when processing large documents.
+
+Fourth, the text is extracted from the document. For PDFs, this involves using specialized
+libraries to parse the PDF structure and extract readable text. For text files, this is
+straightforward file reading with proper encoding handling.
+
+Fifth, the extracted text is split into chunks. Chunking is important because:
+- It makes the text more manageable for downstream processing
+- It allows for more granular search and retrieval
+- It can improve the performance of AI models that have token limits
+
+Finally, the chunks are stored in the database along with metadata about the document,
+including its status, chunk count, and any processing errors.
+
+Chapter 3: Best Practices
+--------------------------
+When building document ingestion systems, consider:
+
+1. Scalability: Design for horizontal scaling from the start
+2. Error Handling: Implement robust retry mechanisms
+3. Monitoring: Track document processing status and failures
+4. Security: Validate inputs and implement proper authentication
+5. Testing: Write comprehensive tests for all components
+
+Conclusion
+----------
+This sample document demonstrates the kind of content that can be processed by the
+Document Knowledge Service. It contains multiple paragraphs, chapters, and structured
+information that will be chunked and stored for later retrieval and analysis.
+
+The chunking algorithm will split this document at appropriate boundaries, maintaining
+some overlap between chunks to preserve context. This ensures that information isn't
+lost at chunk boundaries and enables better understanding of the document as a whole.
+
+Thank you for using the Document Knowledge Service!
